@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:YoutubeDownloader.ViewModels"
+        x:Class="YoutubeDownloader.Views.MainWindow"
+        Title="YouTube Downloader (.NET)" Width="600" Height="420"
+        WindowStartupLocation="CenterScreen"
+        x:DataType="vm:MainWindowViewModel">
+    
+    <Window.Background>
+        <SolidColorBrush Color="#1E1E2E"/>
+    </Window.Background>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="YOUTUBE DOWNLOADER" FontSize="22" FontWeight="Black" Foreground="#89B4FA" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <TextBlock Grid.Row="1" Text="Ссылка на видео:" Foreground="#A6ADC8"/>
+        <TextBox Grid.Row="2" Text="{Binding Url}" Margin="0,5,0,15" Watermark="https://www.youtube.com/watch?v=..."/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" Margin="0,0,0,15">
+            <Button Content="📥 Скачать видео (MP4)" Command="{Binding DownloadVideoCommand}" Background="#A6E3A1" Foreground="#11111B" FontWeight="Bold" Padding="20,10" IsEnabled="{Binding !IsDownloading}"/>
+            <Button Content="🎵 Скачать аудио (MP3)" Command="{Binding DownloadAudioCommand}" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" Padding="20,10" IsEnabled="{Binding !IsDownloading}"/>
+            <Button Content="✖ Отмена" Command="{Binding CancelDownloadCommand}" Background="#F38BA8" Foreground="#11111B" Padding="20,10" IsEnabled="{Binding IsDownloading}"/>
+        </StackPanel>
+
+        <ProgressBar Grid.Row="4" Minimum="0" Maximum="100" Value="{Binding Progress}" Height="20" Margin="0,0,0,15" Foreground="#A6E3A1"/>
+
+        <TextBlock Grid.Row="5" Text="{Binding Status}" VerticalAlignment="Bottom" HorizontalAlignment="Center" Foreground="#6C7086" TextWrapping="Wrap"/>
+    </Grid>
+</Window>
